@@ -8,15 +8,12 @@ import (
 type Worker struct {
 	mu        sync.Mutex
 	processed []string
-	request   context.Context
 }
 
-func (w *Worker) Bind(ctx context.Context) { w.request = ctx }
-
-func (w *Worker) Run(policyID string) error {
+func (w *Worker) Run(ctx context.Context, policyID string) error {
 	select {
-	case <-w.request.Done():
-		return w.request.Err()
+	case <-ctx.Done():
+		return ctx.Err()
 	default:
 	}
 	w.mu.Lock()
