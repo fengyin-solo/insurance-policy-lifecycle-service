@@ -9,5 +9,5 @@ func (d *Decoder) Decode(names []string) []string {
 		d.scratch = d.scratch[:len(names)]
 	}
 	copy(d.scratch, names)
-	return d.scratch
+	return append([]string(nil), d.scratch...)
 }
