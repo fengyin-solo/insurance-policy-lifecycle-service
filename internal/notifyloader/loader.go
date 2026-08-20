@@ -13,8 +13,7 @@ type Loader struct{ Sent []string }
 
 func (l *Loader) Load(address string) Notifier {
 	if address == "" {
-		var missing *Email
-		return missing
+		return nil
 	}
 	return &Email{Sent: &l.Sent}
 }

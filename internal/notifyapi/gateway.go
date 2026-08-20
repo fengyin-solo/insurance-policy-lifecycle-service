@@ -26,9 +26,6 @@ func (g *Gateway) Notify(policyID, address string) (err error) {
 	g.mu.Unlock()
 	defer func() {
 		if recovered := recover(); recovered != nil {
-			g.mu.Lock()
-			g.receipt[policyID] = true
-			g.mu.Unlock()
 			err = fmt.Errorf("notification panic: %v", recovered)
 		}
 	}()
