@@ -20,6 +20,10 @@ func New() *Store {
 }
 
 func (s *Store) Begin(operationID string) bool {
+	if s.begun[operationID] {
+		return false
+	}
+	s.begun[operationID] = true
 	s.DebitCount++
 	s.Status = payoutmodel.Paying
 	return true

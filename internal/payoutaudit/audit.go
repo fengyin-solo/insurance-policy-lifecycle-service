@@ -8,6 +8,10 @@ type Audit struct {
 func New() *Audit { return &Audit{seen: map[string]bool{}} }
 
 func (a *Audit) Complete(operationID string) bool {
-	a.Events = append(a.Events, operationID, operationID)
+	if a.seen[operationID] {
+		return false
+	}
+	a.seen[operationID] = true
+	a.Events = append(a.Events, operationID)
 	return true
 }
